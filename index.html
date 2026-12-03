@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>16TypeMind 스타일 MBTI 성격 유형 테스트</title>
+  <meta name="description" content="나의 진짜 MBTI 유형은 무엇일까? 93·145·200문항 단일·묘사·상황 3단계 정밀 측정과 11개 섹션 맞춤 성격 보고서를 바로 확인해보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: LANDING PAGE
+  ========================================================= -->
+  <div id="view-landing" class="view view--landing">
+    <div id="resume-banner" class="returning-bar" hidden>
+      <div class="returning-bar__inner">
+        <button type="button" id="btn-dismiss-resume" class="returning-bar__close" aria-label="배너 닫기">✕</button>
+        <div class="returning-bar__text">
+          <strong>진행 중인 테스트가 있습니다</strong>
+          <span id="resume-banner-meta">이어서 검사를 완료할 수 있습니다</span>
+        </div>
+        <button type="button" id="btn-resume-quiz" class="returning-bar__cta">이어하기</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">540만 명이 참여한 MBTI 성격 테스트</p>
+        <h1 class="hero__title">
+          나의 진짜 <span class="hero__accent">MBTI</span> 유형은<br />무엇일까?
+        </h1>
+        <p class="hero__subtitle" id="hero-subtitle">단 7분, 지금 바로 확인해보세요</p>
+
+        <!-- Exact 3 Version Selector Cards: 93 / 145 / 200 -->
+        <div class="version-group" role="group" aria-label="문항 수 선택">
+          <button type="button" class="version-card" data-version="93" aria-pressed="false">
+            <span class="version-card__check" aria-hidden="true">✓</span>
+            <span class="version-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="11" y="9" width="26" height="32" rx="4" fill="#eef1ff" stroke="#7c8bf4" stroke-width="2.4"/>
+                <rect x="18" y="6" width="12" height="6" rx="2.5" fill="#c7d0fe" stroke="#7c8bf4" stroke-width="2"/>
+                <line x1="17" y1="20" x2="31" y2="20" stroke="#7c8bf4" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="17" y1="26" x2="29" y2="26" stroke="#7c8bf4" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="17" y1="32" x2="25" y2="32" stroke="#7c8bf4" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <strong class="version-card__count">93문항</strong>
+            <span class="version-card__label">스탠다드</span>
+            <span class="version-card__heat">최근 30일 열기<br />543,627</span>
+          </button>
+
+          <button type="button" class="version-card" data-version="145" aria-pressed="false">
+            <span class="version-card__check" aria-hidden="true">✓</span>
+            <span class="version-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="11" y="8" width="26" height="32" rx="4" fill="#eef1ff" stroke="#7c8bf4" stroke-width="2.4"/>
+                <path d="M16 8V40" stroke="#7c8bf4" stroke-width="2.2"/>
+                <rect x="20" y="15" width="12" height="8" rx="1.8" fill="#c7d0fe"/>
+                <line x1="20" y1="29" x2="31" y2="29" stroke="#7c8bf4" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="20" y1="34" x2="28" y2="34" stroke="#7c8bf4" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <strong class="version-card__count">145문항</strong>
+            <span class="version-card__label">프로</span>
+            <span class="version-card__heat">최근 30일 열기<br />731,492</span>
+          </button>
+
+          <button type="button" class="version-card is-selected" data-version="200" aria-pressed="true">
+            <span class="version-card__check" aria-hidden="true">✓</span>
+            <span class="version-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M8 13C8 11.3431 9.34315 10 11 10H20C22.2091 10 24 11.7909 24 14V38C24 36.3431 22.6569 35 21 35H11C9.34315 35 8 33.6569 8 32V13Z" fill="#eef1ff" stroke="#7c8bf4" stroke-width="2.4"/>
+                <path d="M40 13C40 11.3431 38.6569 10 37 10H28C25.7909 10 24 11.7909 24 14V38C24 36.3431 25.3431 35 27 35H37C38.6569 35 40 33.6569 40 32V13Z" fill="#eef1ff" stroke="#7c8bf4" stroke-width="2.4"/>
+                <line x1="12.5" y1="17" x2="19.5" y2="17" stroke="#7c8bf4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12.5" y1="23" x2="19.5" y2="23" stroke="#7c8bf4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28.5" y1="17" x2="35.5" y2="17" stroke="#7c8bf4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28.5" y1="23" x2="35.5" y2="23" stroke="#7c8bf4" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <strong class="version-card__count">200문항</strong>
+            <span class="version-card__label">풀 버전</span>
+            <span class="version-card__heat">최근 30일 열기<br />892,367</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Snow Mountain + Pines + Characters Divider -->
+      <div class="hero__landscape" aria-hidden="true">
+        <svg viewBox="0 0 640 132" preserveAspectRatio="xMidYMax slice" fill="none">
+          <path d="M0 95 Q110 28 240 72 T480 65 T640 82 L640 132 L0 132 Z" fill="#edf1ff"/>
+          <path d="M0 105 Q170 46 330 84 T640 76 L640 132 L0 132 Z" fill="#ffffff"/>
+          <g transform="translate(110, 48)">
+            <rect x="11" y="42" width="4" height="12" rx="1.5" fill="#7a5846"/>
+            <polygon points="13,0 0,24 26,24" fill="#3a9d5d"/>
+            <polygon points="13,12 -2,38 28,38" fill="#2f854e"/>
+            <polygon points="13,24 -4,45 30,45" fill="#266e40"/>
+          </g>
+          <g transform="translate(142, 66) scale(0.72)">
+            <rect x="11" y="42" width="4" height="12" rx="1.5" fill="#7a5846"/>
+            <polygon points="13,0 0,26 26,26" fill="#4cb572"/>
+            <polygon points="13,16 -3,44 29,44" fill="#328a52"/>
+          </g>
+          <g transform="translate(465, 52) scale(0.85)">
+            <rect x="11" y="42" width="4" height="12" rx="1.5" fill="#7a5846"/>
+            <polygon points="13,0 0,25 26,25" fill="#3a9d5d"/>
+            <polygon points="13,14 -3,43 29,43" fill="#297544"/>
+          </g>
+          <g transform="translate(492, 68) scale(0.65)">
+            <rect x="11" y="42" width="4" height="12" rx="1.5" fill="#7a5846"/>
+            <polygon points="13,0 0,26 26,26" fill="#52bd78"/>
+            <polygon points="13,16 -3,44 29,44" fill="#348f54"/>
+          </g>
+          <ellipse cx="178" cy="100" rx="8" ry="5" fill="#b4bcd4"/>
+          <ellipse cx="192" cy="103" rx="5" ry="3.5" fill="#cfd6ea"/>
+          <ellipse cx="448" cy="101" rx="7" ry="4.5" fill="#b4bcd4"/>
+          <g transform="translate(46, 52)">
+            <ellipse cx="22" cy="60" rx="14" ry="3.5" fill="#dce2f5"/>
+            <rect x="15" y="42" width="5" height="17" rx="2.5" fill="#4b4e68"/>
+            <rect x="23" y="42" width="5" height="17" rx="2.5" fill="#4b4e68"/>
+            <rect x="11" y="23" width="22" height="22" rx="7" fill="#7c63dc"/>
+            <circle cx="22" cy="14" r="9" fill="#f7cfb4"/>
+            <path d="M12 12 C12 6 32 6 32 12 Z" fill="#6852bd"/>
+            <rect x="31" y="27" width="12" height="4.5" rx="2.2" transform="rotate(-12 31 27)" fill="#7c63dc"/>
+          </g>
+          <g transform="translate(534, 52)">
+            <ellipse cx="22" cy="60" rx="14" ry="3.5" fill="#dce2f5"/>
+            <path d="M11 58 L15 24 L29 24 L33 58 Z" fill="#3ca56a"/>
+            <circle cx="22" cy="14" r="9" fill="#f7cfb4"/>
+            <path d="M13 13 C13 6 31 6 31 13 C28 10 16 10 13 13 Z" fill="#d9dfe8"/>
+            <line x1="8" y1="24" x2="15" y2="33" stroke="#7c63dc" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="7" cy="22" r="2.6" fill="#5bd2f4"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero__cta-wrap" id="hero-cta-anchor">
+        <button type="button" class="cta-btn cta-btn--breathing" id="btn-start-hero">
+          테스트 시작 <span class="cta-btn__hand" aria-hidden="true">👉</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="info-panel">
+        <div class="info-panel__badge-row">
+          <span class="pill-badge">셀럽들의 선택</span>
+        </div>
+        <h2 class="info-panel__title">
+          <span class="sparkle sparkle--cyan" aria-hidden="true">✦</span>
+          새 버전 소개
+          <span class="sparkle sparkle--purple" aria-hidden="true">✦</span>
+        </h2>
+        <p class="info-panel__body">
+          MBTI는 융(Carl Jung)의 심리학 이론을 바탕으로 한 성격 분류 시스템으로, 전 세계 여러 나라의 언어로 번역되어 널리 활용되고 있습니다. 단일 문항·묘사 문항·상황 문항 3단계 교차 검증을 통해 4가지 심리 지표와 11개 심층 분석 리포트를 제공합니다.
+        </p>
+      </section>
+
+      <section class="info-panel">
+        <h2 class="info-panel__title">테스트 전 안내</h2>
+        <ol class="notice-list">
+          <li>
+            <span class="notice-list__num">1</span>
+            <span>문항에는 정답이나 오답이 없습니다. 이상적인 모습이 아닌 <strong>평소 가장 자연스러운 나의 모습</strong>으로 답해주세요.</span>
+          </li>
+          <li>
+            <span class="notice-list__num">2</span>
+            <span>너무 오래 고민하기보다 첫인상에 가장 가까운 선택지를 직관적으로 고르는 것이 정확도를 높입니다.</span>
+          </li>
+          <li>
+            <span class="notice-list__num">3</span>
+            <span>검사는 <strong>1 단일 문항 · 2 묘사 문항 · 3 상황 문항</strong>의 3단계로 구성되어 성향을 다각도로 확인합니다.</span>
+          </li>
+          <li>
+            <span class="notice-list__num">4</span>
+            <span>중간에 페이지를 닫아도 응답이 브라우저에 자동 저장되어 언제든 이어서 진행할 수 있습니다.</span>
+          </li>
+          <li>
+            <span class="notice-list__num">5</span>
+            <span>모든 검사와 11개 섹션 상세 성격 보고서 열람은 <strong>100% 무료</strong>로 즉시 제공되며, 결과는 참고용입니다.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="info-panel">
+        <p class="info-panel__sublabel">인기 성격 유형</p>
+        <h2 class="info-panel__title">16가지 성격 유형</h2>
+        <p class="info-panel__hint">각 유형 카드를 클릭하면 핵심 특징을 미리 볼 수 있어요.</p>
+        <div class="types-grid" id="landing-types-grid"></div>
+      </section>
+
+      <section class="info-panel">
+        <h2 class="info-panel__title">MBTI 성격 유형 테스트</h2>
+        <p class="info-panel__body">
+          내향(I)·외향(E), 직관(N)·감각(S), 사고(T)·감정(F), 인식(P)·판단(J)의 4가지 심리 지표를 조합하여 16가지 성격 유형으로 분류합니다. 유형 희귀도, 대표 인물, 핵심 키워드, 강점·약점, 성장 가이드, 8기능 분석, 직업 탐색, 연애 분석까지 한눈에 확인해보세요.
+        </p>
+      </section>
+
+      <section class="preview-section">
+        <div class="preview-section__inner">
+          <p class="preview-section__eyebrow">16TypeMind · 결과 안내</p>
+          <h2 class="preview-section__heading">검사 후 제공되는 내용</h2>
+
+          <div class="preview-grid">
+            <div class="phone-frame" aria-hidden="true">
+              <div class="phone-frame__notch"></div>
+              <div class="phone-frame__screen">
+                <div class="phone-preview__head">
+                  <span class="phone-preview__tag">보고서 미리보기</span>
+                  <div class="phone-preview__code">XXXX</div>
+                  <div class="phone-preview__sub">나의 맞춤 성격 리포트</div>
+                </div>
+                <div class="phone-preview__bars">
+                  <div class="mini-bar">
+                    <div class="mini-bar__labels"><span>내향 I</span><span>외향 E</span></div>
+                    <div class="mini-bar__track"><div class="mini-bar__fill" style="width: 68%; background: #2f67bd;"></div></div>
+                  </div>
+                  <div class="mini-bar">
+                    <div class="mini-bar__labels"><span>직관 N</span><span>감각 S</span></div>
+                    <div class="mini-bar__track"><div class="mini-bar__fill" style="width: 74%; background: #f97316;"></div></div>
+                  </div>
+                  <div class="mini-bar">
+                    <div class="mini-bar__labels"><span>사고 T</span><span>감정 F</span></div>
+                    <div class="mini-bar__track"><div class="mini-bar__fill" style="width: 62%; background: #8b5cf6;"></div></div>
+                  </div>
+                  <div class="mini-bar">
+                    <div class="mini-bar__labels"><span>인식 P</span><span>판단 J</span></div>
+                    <div class="mini-bar__track"><div class="mini-bar__fill" style="width: 58%; background: #10a66a;"></div></div>
+                  </div>
+                </div>
+                <div class="phone-preview__card">
+                  <span class="phone-preview__lock">✨</span>
+                  <div>
+                    <strong>성격 강점 · 성장 가이드</strong>
+                    <span>유형 희귀도 · 대표 인물 · 키워드</span>
+                  </div>
+                </div>
+                <div class="phone-preview__card">
+                  <span class="phone-preview__lock">🧭</span>
+                  <div>
+                    <strong>직업 탐색 · 연애 분석</strong>
+                    <span>8기능 분석 · 팀원/리더 · 관계 단계</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-col">
+              <h3 class="feature-col__title">제공되는 분석과 서비스</h3>
+              <ol class="feature-list">
+                <li>
+                  <span class="feature-list__num">01</span>
+                  <div>
+                    <strong>성격 유형 · 성향 지표</strong>
+                    <p>4색 2×2 원점수 카드, 성향 비율 막대, MBTI 8글자 해석 및 유형 희귀도 순위</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="feature-list__num">02</span>
+                  <div>
+                    <strong>강점 · 약점 · 성장 가이드</strong>
+                    <p>핵심 키워드, 성격 강점·약점 카드와 일상에서 바로 쓰는 성장 조언</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="feature-list__num">03</span>
+                  <div>
+                    <strong>직업 탐색 · 업무 스타일</strong>
+                    <p>팀원/리더로서의 강점, 적합·부적합 직장 환경, 추천 직업과 피해야 할 직업</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="feature-list__num">04</span>
+                  <div>
+                    <strong>연애 · 관계 패턴</strong>
+                    <p>연애 스타일·특징, 관계 3단계(호감·연애·안정) 변화와 궁합 유형</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="feature-list__num">05</span>
+                  <div>
+                    <strong>8기능 심층 분석</strong>
+                    <p>주도 기능·보조 기능·방어 기능·맹점 기능 4단계 인지 기능 해설</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="feature-list__num">06</span>
+                  <div>
+                    <strong>보고서 즉시 열람 · 링크 저장</strong>
+                    <p>결제나 회원가입 없이 완료 즉시 전체 보고서 확인 및 고유 URL 공유</p>
+                  </div>
+                </li>
+              </ol>
+              <p class="feature-col__note">※ 모든 분석 결과는 테스트 완료 즉시 무료로 잠금 없이 열람할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
+      <button type="button" class="cta-btn cta-btn--breathing" id="btn-start-sticky">
+        테스트 시작 <span class="cta-btn__hand" aria-hidden="true">👉</span>
+      </button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__disclaimer">
+          ※ 본 사이트는 MBTI 공식 단체(The Myers-Briggs Company)와 관련이 없으며, 자기 이해를 돕기 위한 독자적인 성격 분석 모델을 사용하고 있습니다.
+        </p>
+        <p class="site-footer__copy">© 2026 MBTI Personality Lab · All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: QUIZ PAGE
+  ========================================================= -->
+  <div id="view-quiz" class="view view--quiz" hidden>
+    <div class="quiz-shell">
+      <div class="quiz-topbar">
+        <button type="button" id="btn-quiz-home" class="quiz-home-btn" aria-label="처음으로 돌아가기">
+          ← 홈으로
+        </button>
+        <span class="quiz-version-pill" id="quiz-version-pill">200문항 · 풀 버전</span>
+      </div>
+
+      <header class="quiz-header">
+        <h1 class="quiz-header__title">MBTI 성격 테스트</h1>
+        <p class="quiz-header__sub">
+          나는 <span class="accent-i">I</span>형일까 <span class="accent-e">E</span>형일까? 끝까지 탐색해보세요.
+        </p>
+      </header>
+
+      <nav class="stepper" aria-label="검사 단계">
+        <div class="stepper__line" aria-hidden="true"></div>
+        <div class="stepper__item is-active" data-stage="1">
+          <div class="stepper__badge">1</div>
+          <div class="stepper__label">단일 문항</div>
+          <div class="stepper__count" id="stage-count-1">1/60</div>
+        </div>
+        <div class="stepper__item" data-stage="2">
+          <div class="stepper__badge">2</div>
+          <div class="stepper__label">묘사 문항</div>
+          <div class="stepper__count" id="stage-count-2">0/50</div>
+        </div>
+        <div class="stepper__item" data-stage="3">
+          <div class="stepper__badge">3</div>
+          <div class="stepper__label">상황 문항</div>
+          <div class="stepper__count" id="stage-count-3">0/90</div>
+        </div>
+      </nav>
+
+      <main class="quiz-stage">
+        <div class="progress-shell">
+          <div class="progress-shell__meta">
+            <span id="quiz-progress-label">1 / 200</span>
+            <span id="quiz-progress-percent">1%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" id="quiz-progressbar">
+            <div class="progress-fill" id="quiz-progress-fill" style="width: 1%;"></div>
+          </div>
+        </div>
+
+        <section class="question-card" id="question-card" aria-live="polite">
+          <div class="question-card__tag" id="question-stage-tag">1단계 · 단일 문항</div>
+          <h2 class="question-card__prompt" id="question-prompt">문항을 불러오는 중입니다...</h2>
+
+          <div class="choice-list" id="choice-list">
+            <button type="button" class="choice-btn" data-choice="a" id="choice-btn-a">
+              <span class="choice-btn__text" id="choice-text-a">선택지 A</span>
+            </button>
+            <button type="button" class="choice-btn" data-choice="b" id="choice-btn-b">
+              <span class="choice-btn__text" id="choice-text-b">선택지 B</span>
+            </button>
+          </div>
+
+          <div class="question-card__actions">
+            <button type="button" id="btn-prev-question" class="prev-btn" disabled>
+              이전 문항
+            </button>
+            <button type="button" id="btn-submit-quiz" class="submit-btn" hidden>
+              결과 확인
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <div class="quiz-footer-note">
+        <h3>완료 후 받을 수 있는 결과</h3>
+        <div class="quiz-footer-grid">
+          <div>✦ 4축 원점수 · 성향 지표</div>
+          <div>✦ 유형 희귀도 · 대표 인물</div>
+          <div>✦ 성격 강점 · 약점 · 성장</div>
+          <div>✦ 8기능 · 직업 · 연애 분석</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: GENERATING / ANALYZING SCREEN
+  ========================================================= -->
+  <div id="view-generating" class="view view--generating" hidden>
+    <div class="gen-shell">
+      <div class="gen-hero">
+        <div class="gen-wheel-ring" aria-hidden="true">
+          <svg class="gen-wheel-svg" viewBox="0 0 160 160" id="gen-wheel-svg"></svg>
+          <div class="gen-wheel-center">MBTI</div>
+        </div>
+        <h1 class="gen-title">보고서를 생성하고 있습니다</h1>
+        <div class="gen-progress-wrap">
+          <div class="gen-progress-track">
+            <div class="gen-progress-fill" id="gen-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="gen-progress-pct" id="gen-progress-pct">0%</div>
+        </div>
+      </div>
+
+      <div class="gen-card">
+        <div class="gen-step" data-gen-step="1">
+          <div class="gen-step__head">
+            <span class="gen-step__badge">1</span>
+            <span class="gen-step__label">응답 패턴을 정리하는 중</span>
+          </div>
+          <div class="gen-step__track"><div class="gen-step__bar"></div></div>
+        </div>
+        <div class="gen-step" data-gen-step="2">
+          <div class="gen-step__head">
+            <span class="gen-step__badge">2</span>
+            <span class="gen-step__label">네 가지 선호 지표를 계산하는 중</span>
+          </div>
+          <div class="gen-step__track"><div class="gen-step__bar"></div></div>
+        </div>
+        <div class="gen-step" data-gen-step="3">
+          <div class="gen-step__head">
+            <span class="gen-step__badge">3</span>
+            <span class="gen-step__label">강점과 관계 스타일을 분석하는 중</span>
+          </div>
+          <div class="gen-step__track"><div class="gen-step__bar"></div></div>
+        </div>
+        <div class="gen-step" data-gen-step="4">
+          <div class="gen-step__head">
+            <span class="gen-step__badge">4</span>
+            <span class="gen-step__label">맞춤 리포트 화면을 준비하는 중</span>
+          </div>
+          <div class="gen-step__track"><div class="gen-step__bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 4: 16TYPEMIND-STYLE 11-SECTION RESULT REPORT
+  ========================================================= -->
+  <div id="view-result" class="view view--result" hidden>
+    <div class="report-shell">
+      <!-- Top nav -->
+      <div class="report-topbar">
+        <button type="button" id="btn-result-home" class="report-nav-btn">← 처음으로</button>
+        <button type="button" id="btn-retake-top" class="report-nav-btn report-nav-btn--accent">다시 검사하기</button>
+      </div>
+
+      <!-- 1. Completion Header -->
+      <header class="v7-report-header">
+        <p class="v7-report-header__line" id="report-completion-line">축하합니다. 93문항을 완료했습니다 · 소요 시간 2분 34초</p>
+        <p class="v7-report-header__acc">예상 정확도 <strong id="report-accuracy">95.8%</strong></p>
+      </header>
+
+      <!-- 2. 2x2 Axis Score Grid -->
+      <section class="v7-score-grid" id="report-score-grid" aria-label="4축 지표 원점수"></section>
+
+      <!-- 3. Score Note -->
+      <p class="v7-score-note">
+        ※ 각 지표 점수는 4개 심리 축에서의 응답 빈도를 기반으로 계산되며, 두 극단 간 점수 차이가 클수록 해당 성향이 뚜렷하게 나타납니다.
+      </p>
+
+      <!-- 4. Report Ready Dotted Divider -->
+      <div class="v7-report-intro">
+        <h2>전용 MBTI 리포트 생성 완료</h2>
+        <span class="v7-report-date-pill" id="report-generated-at">생성일: 2026.12.03 18:00:00</span>
+      </div>
+
+      <!-- 5. Grid-Paper Hero Type Card -->
+      <section class="v7-hero-card">
+        <div class="v7-hero-card__watermark" aria-hidden="true">MBTI</div>
+        <div class="v7-hero-card__body">
+          <div class="v7-hero-card__left">
+            <span class="v7-hero-card__kicker">나의 테스트 유형 #</span>
+            <h1 class="v7-hero-card__code" id="result-code">INTJ</h1>
+            <p class="v7-hero-card__name" id="result-name">전략형 건축가</p>
+            <div class="v7-hero-card__tags">
+              <span class="v7-hero-tag" id="result-rarity-tag">전체 희귀도 2.1%</span>
+              <span class="v7-hero-tag v7-hero-tag--rank" id="result-rank-tag">희귀도 순위 15위</span>
+            </div>
+          </div>
+          <div class="v7-hero-card__avatar" id="result-avatar" aria-hidden="true">♟️</div>
+        </div>
+        <p class="v7-hero-card__tagline" id="result-tagline"></p>
+        <div class="v7-share-row">
+          <button type="button" id="btn-copy-link" class="share-btn share-btn--primary">🔗 결과 링크 복사</button>
+          <button type="button" id="btn-copy-summary" class="share-btn">📋 요약 텍스트 복사</button>
+        </div>
+      </section>
+
+      <!-- 6. MBTI 성향 지표 (4 Dual-Segment Horizontal Bars) -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">MBTI 성향 지표</h2>
+        <div class="dimension-list" id="result-dimensions"></div>
+      </section>
+
+      <!-- Section 1: MBTI 글자 해석 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">MBTI 글자 해석</h2>
+        <div class="letter-grid" id="result-letters"></div>
+      </section>
+
+      <!-- Section 2: 유형 해석 미리보기 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">유형 해석</h2>
+        <div class="v7-text-box" id="result-summary"></div>
+      </section>
+
+      <!-- Section 3: 유형 희귀도 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">유형 희귀도</h2>
+        <div class="rarity-panel">
+          <div class="rarity-rank-row">
+            <span>16개 유형 중 희귀도 순위</span>
+            <strong id="result-rarity-rank">15 / 16</strong>
+          </div>
+          <div class="rarity-stats">
+            <div class="rarity-stat">
+              <span>전체 인구 비율</span>
+              <strong id="rarity-total">2.1%</strong>
+            </div>
+            <div class="rarity-stat">
+              <span>남성 비율</span>
+              <strong id="rarity-male">3.3%</strong>
+            </div>
+            <div class="rarity-stat">
+              <span>여성 비율</span>
+              <strong id="rarity-female">0.9%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 대표 인물 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">대표 인물</h2>
+        <div class="celeb-wrap" id="result-celebrities"></div>
+      </section>
+
+      <!-- Section 5: 핵심 키워드 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--orange">핵심 키워드</h2>
+        <div class="keyword-pills" id="result-keywords"></div>
+        <ul class="trait-bullets" id="result-core-traits"></ul>
+      </section>
+
+      <!-- Section 6: 성격 강점 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--green">성격 강점</h2>
+        <div class="tone-cards" id="result-strengths"></div>
+      </section>
+
+      <!-- Section 7: 성격 약점 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--orange">성격 약점</h2>
+        <div class="tone-cards" id="result-weaknesses"></div>
+      </section>
+
+      <!-- Section 8: 성장 가이드 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">성장 가이드</h2>
+        <div class="guide-cards" id="result-growth"></div>
+      </section>
+
+      <!-- Section 9: 8기능 분석 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--green">8기능 분석</h2>
+        <div class="func-grid" id="result-functions"></div>
+      </section>
+
+      <!-- Section 10: 직업 탐색 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--purple">직업 탐색</h2>
+        <div class="career-module">
+          <div class="sub-module">
+            <h3>직업 특성</h3>
+            <p id="result-work-style"></p>
+          </div>
+          <div class="sub-module">
+            <h3>팀원으로서</h3>
+            <ul id="result-team-role"></ul>
+          </div>
+          <div class="sub-module">
+            <h3>팀 리더로서</h3>
+            <ul id="result-leader-role"></ul>
+          </div>
+          <div class="env-grid">
+            <div class="env-box env-box--good">
+              <h3>적합한 직장 환경</h3>
+              <ul id="result-good-env"></ul>
+            </div>
+            <div class="env-box env-box--bad">
+              <h3>부적합한 직장 환경</h3>
+              <ul id="result-bad-env"></ul>
+            </div>
+          </div>
+          <div class="sub-module">
+            <h3>직업 추천</h3>
+            <div class="numbered-chips" id="result-careers"></div>
+          </div>
+          <div class="sub-module">
+            <h3>피해야 할 직업</h3>
+            <div class="numbered-chips numbered-chips--avoid" id="result-avoid-careers"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 11: 연애 분석 -->
+      <section class="v7-section">
+        <h2 class="v7-section__title v7-section__title--orange">연애 분석</h2>
+        <div class="love-module">
+          <div class="sub-module sub-module--warm">
+            <h3>연애 스타일</h3>
+            <p id="result-love-style"></p>
+          </div>
+          <div class="sub-module sub-module--warm">
+            <h3>연애 특징</h3>
+            <ul id="result-love-traits"></ul>
+          </div>
+          <div class="sub-module sub-module--warm">
+            <h3>관계 단계</h3>
+            <div class="love-stages" id="result-love-stages"></div>
+          </div>
+          <div class="compat-grid">
+            <div class="compat-box">
+              <span class="compat-box__label">최고의 궁합</span>
+              <div class="compat-chips" id="result-best-match"></div>
+            </div>
+            <div class="compat-box">
+              <span class="compat-box__label">보완적 궁합</span>
+              <div class="compat-chips" id="result-good-match"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Bottom Action & Footer -->
+      <div class="report-bottom-cta">
+        <button type="button" id="btn-retake-bottom" class="cta-btn">다른 버전으로 다시 검사하기</button>
+      </div>
+
+      <footer class="v7-report-footer">
+        <p>
+          E: 외부 세계로부터 에너지를 얻고 상호작용과 표현을 즐깁니다. ·
+          I: 깊은 사색과 조용한 환경에서 에너지를 회복합니다. ·
+          S: 현실적인 세부 사항과 사실적 경험에 주목합니다. ·
+          N: 가능성과 미래 트렌드, 창의적 아이디어에 집중합니다.
+        </p>
+        <strong>MBTI Personality Lab</strong>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: 16-TYPE QUICK PREVIEW -->
+  <div id="type-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-type-title">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" id="modal-close" aria-label="닫기">✕</button>
+      <div class="modal__header">
+        <span class="modal__emoji" id="modal-emoji">♟️</span>
+        <div>
+          <span class="modal__group" id="modal-group">분석가형</span>
+          <h3 class="modal__title" id="modal-type-title">INTJ · 건축가</h3>
+        </div>
+      </div>
+      <p class="modal__tagline" id="modal-tagline"></p>
+      <p class="modal__summary" id="modal-summary"></p>
+      <div class="modal__section">
+        <h4>대표 강점</h4>
+        <ul id="modal-strengths"></ul>
+      </div>
+      <div class="modal__section">
+        <h4>추천 직업</h4>
+        <div class="chip-group" id="modal-careers"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="questions.js"></script>
+  <script src="types.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
