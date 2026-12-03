@@ -134,6 +134,7 @@
     mlBucketList: document.getElementById('ml-bucket-list'),
     customBucketForm: document.getElementById('custom-bucket-form'),
     customBucketInput: document.getElementById('custom-bucket-input'),
+    brainPiDays: document.getElementById('brain-pi-days'),
     reportRoadmapList: document.getElementById('report-roadmap-list'),
     reportWaitlistForm: document.getElementById('report-waitlist-form'),
     reportWaitlistEmail: document.getElementById('report-waitlist-email'),
@@ -819,10 +820,21 @@
     } catch (_) {}
   }
 
+  const PI_DAYS = [
+    { id: 'pi_d1', day: 'DAY 1', room: '주방', range: '1~20', exp: 20, boost: 3 },
+    { id: 'pi_d2', day: 'DAY 2', room: '거실', range: '21~40', exp: 20, boost: 3 },
+    { id: 'pi_d3', day: 'DAY 3', room: '공부방', range: '41~60', exp: 20, boost: 3 },
+    { id: 'pi_d4', day: 'DAY 4', room: '욕실', range: '61~80', exp: 20, boost: 3 },
+    { id: 'pi_d5', day: 'DAY 5', room: '침실', range: '81~100', exp: 20, boost: 3 }
+  ];
+
   function getTypeBucketState(code) {
     const store = loadBucketStore();
     if (!store[code]) {
-      store[code] = { checkedIds: [], customItems: [] };
+      store[code] = { checkedIds: [], customItems: [], piDaysDone: [] };
+    }
+    if (!Array.isArray(store[code].piDaysDone)) {
+      store[code].piDaysDone = [];
     }
     return { store, entry: store[code] };
   }
@@ -888,7 +900,7 @@
       ...(entry.customItems || []).map((item) => ({ ...item, track: 'custom' }))
     ];
 
-    // Calculate EXP & Live 4 Stats
+    // Calculate EXP & Live 4 Stats (Buckets + Brain Leveling 5-Day Pi 100)
     let totalExp = 0;
     const stats = { ...data.baseStats };
     allItems.forEach((item) => {
@@ -899,6 +911,31 @@
         }
       }
     });
+    const piDoneSet = new Set(entry.piDaysDone || []);
+    PI_DAYS.forEach((d) => {
+      if (piDoneSet.has(d.id)) {
+        totalExp += d.exp;
+        stats.insight = Math.min(100, stats.insight + d.boost);
+      }
+    });
+
+    // Render 5-Day Pi 100 Brain Leveling buttons
+    if (els.brainPiDays) {
+      els.brainPiDays.innerHTML = '';
+      PI_DAYS.forEach((d) => {
+        const isDone = piDoneSet.has(d.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pi-day-btn ${isDone ? 'is-done' : ''}`;
+        btn.innerHTML = `
+          <span class="pi-day-btn__day">${isDone ? '✓ ' : ''}${d.day}</span>
+          <span class="pi-day-btn__room">${d.room}</span>
+          <span class="pi-day-btn__range">${d.range}</span>
+        `;
+        btn.addEventListener('click', () => togglePiDay(code, d));
+        els.brainPiDays.appendChild(btn);
+      });
+    }
 
     const { current, next } = getLevelInfo(totalExp);
     els.mlLevelIcon.textContent = current.badge;
@@ -1000,6 +1037,37 @@
         showToast(`🎉 레벨 업! Lv.${newLevelInfo.level} ${newLevelInfo.title} 달성!`);
       } else {
         showToast(`+${item.exp} EXP 획득! 버킷리스트 퀘스트 완료 ✨`);
+      }
+    }
+  }
+
+  function togglePiDay(code, dayObj) {
+    const { store, entry } = getTypeBucketState(code);
+    const data = window.MINDLEVEL_BUCKETS[code];
+    const allItems = [...data.flow, ...data.stretch, ...(entry.customItems || [])];
+    const prevExp =
+      allItems.filter((x) => entry.checkedIds.includes(x.id)).reduce((acc, x) => acc + x.exp, 0) +
+      PI_DAYS.filter((d) => entry.piDaysDone.includes(d.id)).reduce((acc, d) => acc + d.exp, 0);
+    const prevLevel = getLevelInfo(prevExp).current.level;
+
+    const idx = entry.piDaysDone.indexOf(dayObj.id);
+    let added = false;
+    if (idx === -1) {
+      entry.piDaysDone.push(dayObj.id);
+      added = true;
+    } else {
+      entry.piDaysDone.splice(idx, 1);
+    }
+
+    saveBucketStore(store);
+    renderSelfLeveling(code);
+
+    if (added) {
+      const newLevelInfo = getLevelInfo(prevExp + dayObj.exp).current;
+      if (newLevelInfo.level > prevLevel) {
+        showToast(`🧠 Brain Level Up! Lv.${newLevelInfo.level} ${newLevelInfo.title} 달성!`);
+      } else {
+        showToast(`🧠 ${dayObj.day} ${dayObj.room}(${dayObj.range}자리) 완료! +${dayObj.exp} EXP · 통찰력 +${dayObj.boost}`);
       }
     }
   }
