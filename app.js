@@ -69,6 +69,8 @@
     quizProgressFill: document.getElementById('quiz-progress-fill'),
     questionCard: document.getElementById('question-card'),
     questionStageTag: document.getElementById('question-stage-tag'),
+    questionAxisPill: document.getElementById('question-axis-pill'),
+    questionGraphic: document.getElementById('question-graphic'),
     questionPrompt: document.getElementById('question-prompt'),
     choiceBtnA: document.getElementById('choice-btn-a'),
     choiceBtnB: document.getElementById('choice-btn-b'),
@@ -99,9 +101,11 @@
     resultRankTag: document.getElementById('result-rank-tag'),
     resultAvatar: document.getElementById('result-avatar'),
     resultTagline: document.getElementById('result-tagline'),
+    resultRadarWrap: document.getElementById('result-radar-wrap'),
     resultDimensions: document.getElementById('result-dimensions'),
     resultLetters: document.getElementById('result-letters'),
     resultSummary: document.getElementById('result-summary'),
+    resultRarityDonut: document.getElementById('result-rarity-donut'),
     resultRarityRank: document.getElementById('result-rarity-rank'),
     rarityTotal: document.getElementById('rarity-total'),
     rarityMale: document.getElementById('rarity-male'),
@@ -368,6 +372,17 @@
     els.quizProgressFill.style.width = `${pct}%`;
 
     els.questionStageTag.textContent = `${q.stage}단계 · ${STAGE_NAMES[q.stage]}`;
+    if (window.MBTI_INFOGRAPHICS) {
+      const graphic = window.MBTI_INFOGRAPHICS.getQuestionGraphic(q.axis, q.stage);
+      if (els.questionAxisPill) {
+        els.questionAxisPill.textContent = graphic.meta.label;
+        els.questionAxisPill.style.background = graphic.meta.bg;
+        els.questionAxisPill.style.color = graphic.meta.color;
+      }
+      if (els.questionGraphic) {
+        els.questionGraphic.innerHTML = graphic.svg;
+      }
+    }
     els.questionPrompt.textContent = q.prompt;
     els.choiceTextA.textContent = q.a;
     els.choiceTextB.textContent = q.b;
@@ -670,7 +685,10 @@
     els.resultAvatar.textContent = info.emoji;
     els.resultTagline.textContent = info.tagline;
 
-    // 6. 4 Horizontal Dimension Bars (I-E, N-S, T-F, P-J order matching 16TypeMind)
+    // 6. Infographic Radar Chart + 4 Horizontal Dimension Bars (I-E, N-S, T-F, P-J order matching 16TypeMind)
+    if (els.resultRadarWrap && window.MBTI_INFOGRAPHICS) {
+      els.resultRadarWrap.innerHTML = window.MBTI_INFOGRAPHICS.createRadarSvg(result.scores);
+    }
     const dims = [
       { title: '내향(I) – 외향(E)', leftCode: 'I', leftName: '내향형', leftPct: result.scores.I, rightCode: 'E', rightName: '외향형', rightPct: result.scores.E, color: '#2f67bd' },
       { title: '직관(N) – 감각(S)', leftCode: 'N', leftName: '직관형', leftPct: result.scores.N, rightCode: 'S', rightName: '감각형', rightPct: result.scores.S, color: '#f97316' },
@@ -720,7 +738,10 @@
     // Section 2: 유형 해석
     els.resultSummary.textContent = info.summary;
 
-    // Section 3: 유형 희귀도
+    // Section 3: 유형 희귀도 (with Donut Chart SVG)
+    if (els.resultRarityDonut && window.MBTI_INFOGRAPHICS) {
+      els.resultRarityDonut.innerHTML = window.MBTI_INFOGRAPHICS.createRarityDonutSvg(info.rarity.total, info.rarity.rank);
+    }
     els.resultRarityRank.textContent = `${info.rarity.rank} / 16`;
     els.rarityTotal.textContent = info.rarity.total;
     els.rarityMale.textContent = info.rarity.male;
@@ -755,10 +776,11 @@
       .map((g, idx) => `<div class="guide-card"><span class="guide-card__idx">0${idx + 1}</span><span>${g}</span></div>`)
       .join('');
 
-    // Section 9: 8기능 분석
+    // Section 9: 8기능 분석 (with infographic strength meter bars)
+    const fnStrengths = [100, 76, 48, 26];
     els.resultFunctions.innerHTML = info.functions
       .map(
-        (fn) => `
+        (fn, idx) => `
         <div class="func-item">
           <div class="func-item__top">
             <span class="func-item__code">${fn.code}</span>
@@ -766,6 +788,9 @@
           </div>
           <strong class="func-item__name">${fn.name}</strong>
           <p class="func-item__desc">${fn.desc}</p>
+          <div class="func-meter" aria-hidden="true">
+            <div class="func-meter__fill" style="width:${fnStrengths[idx] || 50}%;"></div>
+          </div>
         </div>
       `
       )

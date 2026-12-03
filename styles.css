@@ -2681,3 +2681,137 @@ button:focus-visible {
   color: #0e8250;
   cursor: default;
 }
+
+/* ==========================================================================
+   INFOGRAPHIC VISUAL UPGRADE (QUIZ ILLUSTRATIONS, RADAR, DONUT, METERS)
+   ========================================================================== */
+.question-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.question-card__meta-row .question-card__tag {
+  margin-bottom: 0;
+}
+
+.question-card__axis-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #eef5ff;
+  color: #2f67bd;
+}
+
+.question-graphic {
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  line-height: 0;
+  border: 1px solid rgba(113, 100, 221, 0.12);
+}
+
+.question-graphic svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.choice-btn {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 13px 18px;
+}
+
+.choice-btn__badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--v7-primary-deep);
+  font-size: 12.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(93, 104, 235, 0.14);
+}
+
+.choice-btn.is-selected .choice-btn__badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.choice-btn__text {
+  flex: 1;
+}
+
+/* Radar Chart Wrap in Result Report */
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 8px 4px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fafbff 0%, #f4f6ff 100%);
+  border: 1px solid #e7eaf9;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 276px;
+  height: auto;
+  display: block;
+}
+
+/* Rarity Donut Row */
+.rarity-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rarity-donut-wrap {
+  flex-shrink: 0;
+}
+
+.rarity-donut-svg {
+  width: 92px;
+  height: 92px;
+  display: block;
+}
+
+.rarity-visual-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Cognitive Function Strength Meter */
+.func-meter {
+  margin-top: 8px;
+  height: 5px;
+  border-radius: 999px;
+  background: #dcf5e8;
+  overflow: hidden;
+}
+
+.func-meter__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10a66a, #34d399);
+}
+
+/* Color-coded Infographic Top Accents on 4-Pillar Transformation Cards */
+.pillar4-card:nth-child(1) { border-top: 3.5px solid #5d68eb; }
+.pillar4-card:nth-child(2) { border-top: 3.5px solid #8b5cf6; }
+.pillar4-card:nth-child(3) { border-top: 3.5px solid #f97316; }
+.pillar4-card:nth-child(4) { border-top: 3.5px solid #10a66a; }
