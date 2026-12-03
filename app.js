@@ -2,6 +2,8 @@
   'use strict';
 
   const STORAGE_KEY = 'mbti_16typemind_progress_v2';
+  const BUCKET_STORAGE_KEY = 'mindlevel_buckets_v1';
+  const WAITLIST_STORAGE_KEY = 'mindlevel_waitlist_v1';
   const STAGE_NAMES = {
     1: '단일 문항',
     2: '묘사 문항',
@@ -23,7 +25,8 @@
     answers: {},
     startedAt: null,
     isAdvancing: false,
-    lastResult: null
+    lastResult: null,
+    activeBucketTrack: 'all'
   };
 
   const views = {
@@ -45,6 +48,10 @@
     btnStartSticky: document.getElementById('btn-start-sticky'),
     versionCards: Array.from(document.querySelectorAll('.version-card')),
     landingTypesGrid: document.getElementById('landing-types-grid'),
+    landingRoadmapGrid: document.getElementById('landing-roadmap-grid'),
+    landingWaitlistForm: document.getElementById('landing-waitlist-form'),
+    landingWaitlistEmail: document.getElementById('landing-waitlist-email'),
+    landingWaitlistStatus: document.getElementById('landing-waitlist-status'),
 
     // Quiz
     btnQuizHome: document.getElementById('btn-quiz-home'),
@@ -117,6 +124,19 @@
     resultLoveStages: document.getElementById('result-love-stages'),
     resultBestMatch: document.getElementById('result-best-match'),
     resultGoodMatch: document.getElementById('result-good-match'),
+    mlLevelIcon: document.getElementById('ml-level-icon'),
+    mlLevelTitle: document.getElementById('ml-level-title'),
+    mlExpText: document.getElementById('ml-exp-text'),
+    mlNextExp: document.getElementById('ml-next-exp'),
+    mlExpFill: document.getElementById('ml-exp-fill'),
+    mlStatBars: document.getElementById('ml-stat-bars'),
+    bucketTabs: Array.from(document.querySelectorAll('.bucket-tab')),
+    mlBucketList: document.getElementById('ml-bucket-list'),
+    customBucketForm: document.getElementById('custom-bucket-form'),
+    customBucketInput: document.getElementById('custom-bucket-input'),
+    reportRoadmapList: document.getElementById('report-roadmap-list'),
+    reportWaitlistForm: document.getElementById('report-waitlist-form'),
+    reportWaitlistEmail: document.getElementById('report-waitlist-email'),
 
     // Modal & Toast
     modal: document.getElementById('type-modal'),
@@ -770,6 +790,262 @@
     `;
     renderCompatChips(els.resultBestMatch, info.bestMatch);
     renderCompatChips(els.resultGoodMatch, info.goodMatch);
+
+    // Section 12 & 13: MINDLEVEL Self-Leveling & Bucket List + Roadmap
+    state.activeBucketTrack = 'all';
+    els.bucketTabs.forEach((tab) => {
+      const active = tab.dataset.track === 'all';
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    renderSelfLeveling(info.code);
+  }
+
+  /* ========================================================================
+     MINDLEVEL: SELF-LEVELING RPG, BUCKET LIST & EXPANSION ROADMAP
+  ======================================================================== */
+  function loadBucketStore() {
+    try {
+      const raw = localStorage.getItem(BUCKET_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveBucketStore(store) {
+    try {
+      localStorage.setItem(BUCKET_STORAGE_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function getTypeBucketState(code) {
+    const store = loadBucketStore();
+    if (!store[code]) {
+      store[code] = { checkedIds: [], customItems: [] };
+    }
+    return { store, entry: store[code] };
+  }
+
+  function getLevelInfo(exp) {
+    const levels = window.MINDLEVEL_LEVELS || [];
+    let current = levels[0];
+    let next = levels[1] || null;
+    for (let i = 0; i < levels.length; i += 1) {
+      if (exp >= levels[i].minExp) {
+        current = levels[i];
+        next = levels[i + 1] || null;
+      }
+    }
+    return { current, next };
+  }
+
+  function renderRoadmaps() {
+    const items = window.MINDLEVEL_ROADMAP || [];
+    if (els.landingRoadmapGrid) {
+      els.landingRoadmapGrid.innerHTML = items
+        .map(
+          (item) => `
+          <div class="roadmap-card">
+            <div class="roadmap-card__top">
+              <span class="roadmap-card__phase">${item.phase}</span>
+              <span class="roadmap-card__tag">${item.tag}</span>
+            </div>
+            <strong>${item.title}</strong>
+            <p>${item.desc}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+    if (els.reportRoadmapList) {
+      els.reportRoadmapList.innerHTML = items
+        .map(
+          (item) => `
+          <div class="report-roadmap-item">
+            <div class="report-roadmap-item__top">
+              <span class="roadmap-card__phase">${item.phase}</span>
+              <span class="roadmap-card__tag">${item.tag}</span>
+            </div>
+            <strong>${item.title}</strong>
+            <p>${item.desc}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+  }
+
+  function renderSelfLeveling(code) {
+    const data = window.MINDLEVEL_BUCKETS && window.MINDLEVEL_BUCKETS[code];
+    if (!data || !els.mlBucketList) return;
+
+    const { entry } = getTypeBucketState(code);
+    const checkedSet = new Set(entry.checkedIds || []);
+    const allItems = [
+      ...data.flow.map((item) => ({ ...item, track: 'flow' })),
+      ...data.stretch.map((item) => ({ ...item, track: 'stretch' })),
+      ...(entry.customItems || []).map((item) => ({ ...item, track: 'custom' }))
+    ];
+
+    // Calculate EXP & Live 4 Stats
+    let totalExp = 0;
+    const stats = { ...data.baseStats };
+    allItems.forEach((item) => {
+      if (checkedSet.has(item.id)) {
+        totalExp += item.exp;
+        if (stats[item.stat] !== undefined) {
+          stats[item.stat] = Math.min(100, stats[item.stat] + item.boost);
+        }
+      }
+    });
+
+    const { current, next } = getLevelInfo(totalExp);
+    els.mlLevelIcon.textContent = current.badge;
+    els.mlLevelTitle.textContent = `Lv.${current.level} ${current.title}`;
+    els.mlExpText.textContent = `${totalExp} EXP`;
+    if (next) {
+      const span = next.minExp - current.minExp;
+      const pct = Math.min(100, Math.round(((totalExp - current.minExp) / span) * 100));
+      els.mlNextExp.textContent = `다음 레벨까지 ${next.minExp - totalExp} EXP`;
+      els.mlExpFill.style.width = `${pct}%`;
+    } else {
+      els.mlNextExp.textContent = '최고 레벨 달성!';
+      els.mlExpFill.style.width = '100%';
+    }
+
+    // 4 Stat Bars
+    els.mlStatBars.innerHTML = (window.MINDLEVEL_STATS_META || [])
+      .map((meta) => {
+        const val = stats[meta.key] || 50;
+        return `
+          <div class="stat-item">
+            <div class="stat-item__head">
+              <span>${meta.label}</span>
+              <span>${val}</span>
+            </div>
+            <div class="stat-item__track">
+              <div class="stat-item__fill" style="width:${val}%; background:${meta.color};"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    // Update "전체 (N)" tab label
+    const allTab = els.bucketTabs.find((t) => t.dataset.track === 'all');
+    if (allTab) allTab.textContent = `전체 (${allItems.length})`;
+
+    // Filter items by active track
+    const visibleItems = allItems.filter((item) => {
+      if (state.activeBucketTrack === 'all') return true;
+      return item.track === state.activeBucketTrack;
+    });
+
+    const statLabelMap = { insight: '통찰력', action: '실행력', connection: '관계력', resilience: '회복력' };
+    els.mlBucketList.innerHTML = '';
+    visibleItems.forEach((item) => {
+      const isChecked = checkedSet.has(item.id);
+      const trackBadge =
+        item.track === 'flow'
+          ? '<span class="b-tag b-tag--flow">강점 몰입</span>'
+          : item.track === 'stretch'
+          ? '<span class="b-tag b-tag--stretch">밸런스 확장</span>'
+          : '<span class="b-tag b-tag--custom">나만의 목표</span>';
+
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `bucket-item ${isChecked ? 'is-checked' : ''}`;
+      row.innerHTML = `
+        <span class="bucket-item__box" aria-hidden="true">${isChecked ? '✓' : ''}</span>
+        <span class="bucket-item__body">
+          <span class="bucket-item__title">${item.title}</span>
+          <span class="bucket-item__meta">
+            ${trackBadge}
+            <span class="b-tag b-tag--exp">+${item.exp} EXP · ${statLabelMap[item.stat] || '통찰력'} +${item.boost}</span>
+          </span>
+        </span>
+      `;
+      row.addEventListener('click', () => toggleBucketItem(code, item));
+      els.mlBucketList.appendChild(row);
+    });
+  }
+
+  function toggleBucketItem(code, item) {
+    const { store, entry } = getTypeBucketState(code);
+    const data = window.MINDLEVEL_BUCKETS[code];
+    const allItems = [...data.flow, ...data.stretch, ...(entry.customItems || [])];
+
+    const prevExp = allItems
+      .filter((x) => entry.checkedIds.includes(x.id))
+      .reduce((acc, x) => acc + x.exp, 0);
+    const prevLevel = getLevelInfo(prevExp).current.level;
+
+    const idx = entry.checkedIds.indexOf(item.id);
+    let added = false;
+    if (idx === -1) {
+      entry.checkedIds.push(item.id);
+      added = true;
+    } else {
+      entry.checkedIds.splice(idx, 1);
+    }
+
+    saveBucketStore(store);
+    renderSelfLeveling(code);
+
+    if (added) {
+      const newExp = prevExp + item.exp;
+      const newLevelInfo = getLevelInfo(newExp).current;
+      if (newLevelInfo.level > prevLevel) {
+        showToast(`🎉 레벨 업! Lv.${newLevelInfo.level} ${newLevelInfo.title} 달성!`);
+      } else {
+        showToast(`+${item.exp} EXP 획득! 버킷리스트 퀘스트 완료 ✨`);
+      }
+    }
+  }
+
+  function handleAddCustomBucket(e) {
+    e.preventDefault();
+    if (!state.lastResult) return;
+    const text = (els.customBucketInput.value || '').trim();
+    if (!text) return;
+
+    const code = state.lastResult.code;
+    const { store, entry } = getTypeBucketState(code);
+    entry.customItems.push({
+      id: `custom_${Date.now()}`,
+      title: text,
+      stat: 'action',
+      exp: 35,
+      boost: 8
+    });
+    saveBucketStore(store);
+    els.customBucketInput.value = '';
+    state.activeBucketTrack = 'all';
+    els.bucketTabs.forEach((tab) => {
+      const active = tab.dataset.track === 'all';
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    renderSelfLeveling(code);
+    showToast('나만의 버킷리스트가 추가되었습니다!');
+  }
+
+  function handleWaitlistSubmit(e, inputEl, statusEl) {
+    e.preventDefault();
+    const email = (inputEl.value || '').trim();
+    if (!email) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(WAITLIST_STORAGE_KEY) || '[]');
+      if (!saved.includes(email)) saved.push(email);
+      localStorage.setItem(WAITLIST_STORAGE_KEY, JSON.stringify(saved));
+    } catch (_) {}
+    inputEl.value = '';
+    if (statusEl) {
+      statusEl.textContent = `✓ ${email} 주소로 정식 앱 출시 알림이 예약되었습니다!`;
+      statusEl.hidden = false;
+    }
+    showToast('MINDLEVEL 정식 출시 알림 신청이 완료되었습니다!');
   }
 
   function renderCompatChips(container, codes) {
@@ -894,6 +1170,34 @@
     els.modalBackdrop.addEventListener('click', closeTypeModal);
     els.modalClose.addEventListener('click', closeTypeModal);
 
+    // MINDLEVEL Bucket Tabs, Custom Bucket & Waitlist
+    els.bucketTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (!state.lastResult) return;
+        state.activeBucketTrack = tab.dataset.track;
+        els.bucketTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderSelfLeveling(state.lastResult.code);
+      });
+    });
+
+    if (els.customBucketForm) {
+      els.customBucketForm.addEventListener('submit', handleAddCustomBucket);
+    }
+    if (els.landingWaitlistForm) {
+      els.landingWaitlistForm.addEventListener('submit', (e) =>
+        handleWaitlistSubmit(e, els.landingWaitlistEmail, els.landingWaitlistStatus)
+      );
+    }
+    if (els.reportWaitlistForm) {
+      els.reportWaitlistForm.addEventListener('submit', (e) =>
+        handleWaitlistSubmit(e, els.reportWaitlistEmail, null)
+      );
+    }
+
     document.addEventListener('keydown', (e) => {
       if (!els.modal.hidden && e.key === 'Escape') {
         closeTypeModal();
@@ -913,6 +1217,7 @@
   function init() {
     renderGeneratingWheel();
     renderLandingTypes();
+    renderRoadmaps();
     selectVersion('200');
     setupStickyCta();
     bindEvents();

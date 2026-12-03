@@ -1644,3 +1644,552 @@ button:focus-visible {
   padding: 11px 20px; border-radius: 999px; background: #272b3d; color: #ffffff;
   font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
 }
+
+/* ==========================================================================
+   MINDLEVEL BRANDING, SELF-LEVELING RPG & EXPANSION ROADMAP
+   ========================================================================== */
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(113, 100, 221, 0.2);
+  box-shadow: 0 4px 14px rgba(93, 104, 235, 0.12);
+  margin-bottom: 14px;
+}
+
+.brand-pill__logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.brand-pill__name {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--v7-primary-deep);
+}
+
+.brand-pill__tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v7-muted);
+  border-left: 1px solid #dde1f5;
+  padding-left: 8px;
+}
+
+/* Landing Roadmap Section */
+.roadmap-section {
+  width: 100%;
+  max-width: 880px;
+  padding: 18px 10px 10px;
+}
+
+.roadmap-section__lead {
+  max-width: 620px;
+  margin: -14px auto 24px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #555a70;
+}
+
+.pillar-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 640px) {
+  .pillar-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar-item {
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f3f5ff, #eaeefe);
+  border: 1.5px solid #dce2fa;
+}
+
+.pillar-item__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--v7-primary);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.pillar-item strong {
+  display: block;
+  font-size: 15px;
+  color: var(--v7-ink);
+  margin-bottom: 5px;
+}
+
+.pillar-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #575c73;
+  line-height: 1.5;
+}
+
+.roadmap-subhead {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--v7-ink);
+  text-align: center;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .roadmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.roadmap-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #e6eaf7;
+  box-shadow: 0 4px 14px rgba(105, 118, 196, 0.06);
+}
+
+.roadmap-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.roadmap-card__phase {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v7-muted);
+}
+
+.roadmap-card__tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f0ecff;
+  color: var(--v7-primary-deep);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.roadmap-card strong {
+  display: block;
+  font-size: 15px;
+  color: var(--v7-ink);
+  margin-bottom: 5px;
+}
+
+.roadmap-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #5a5f75;
+  line-height: 1.55;
+}
+
+/* Early Access Waitlist Box */
+.waitlist-box {
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #5d68eb 0%, #7e61ff 100%);
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(93, 104, 235, 0.26);
+}
+
+.waitlist-box .pill-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.waitlist-box h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.waitlist-box p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.waitlist-form {
+  display: flex;
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.waitlist-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1.5px solid #dce1f5;
+  background: #ffffff;
+  color: var(--v7-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.waitlist-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  background: #ffb136;
+  color: #252836;
+  font-size: 13.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.waitlist-btn:hover {
+  background: #ffa41b;
+}
+
+.waitlist-status {
+  margin: 12px 0 0 !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: #fff6c9 !important;
+}
+
+.waitlist-form--compact {
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.waitlist-form--compact .waitlist-btn {
+  background: var(--v7-primary);
+  color: #ffffff;
+}
+
+/* Result Report: Interactive Self-Leveling & Bucket List */
+.v7-section__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.v7-section__head-row .v7-section__title {
+  margin-bottom: 0;
+}
+
+.live-chip,
+.soon-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.live-chip {
+  background: #ece8ff;
+  color: var(--v7-primary-deep);
+}
+
+.soon-chip {
+  background: #e9f9f0;
+  color: #0e8552;
+}
+
+.level-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #272d4f 0%, #3a3478 58%, #5446ad 100%);
+  color: #ffffff;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(64, 56, 146, 0.24);
+}
+
+.level-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.level-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.level-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.level-card__kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9be4ff;
+}
+
+.level-card__title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.level-exp-meta {
+  text-align: right;
+}
+
+.level-exp-meta strong {
+  display: block;
+  font-size: 15px;
+  color: #ffd166;
+}
+
+.level-exp-meta span {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.level-exp-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.level-exp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5bd2f4 0%, #ffb136 100%);
+  transition: width 0.35s ease;
+}
+
+.stat-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+}
+
+.stat-item__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 4px;
+}
+
+.stat-item__track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.stat-item__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Bucket Track Tabs & Items */
+.bucket-track-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.bucket-tab {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: #f2f4fb;
+  color: #5b6078;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bucket-tab.is-active {
+  background: var(--v7-primary-deep);
+  color: #ffffff;
+}
+
+.bucket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bucket-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #f8f9fe;
+  border: 1.5px solid #e6eaf7;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.bucket-item.is-checked {
+  background: #f1fbf6;
+  border-color: #9be0be;
+}
+
+.bucket-item__box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid #b5bde0;
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bucket-item.is-checked .bucket-item__box {
+  background: #10a66a;
+  border-color: #10a66a;
+}
+
+.bucket-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.bucket-item__title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--v7-ink);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.bucket-item.is-checked .bucket-item__title {
+  text-decoration: line-through;
+  color: #74857c;
+}
+
+.bucket-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.b-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.b-tag--flow { background: #fff0e4; color: #d66011; }
+.b-tag--stretch { background: #eafaf1; color: #0e8250; }
+.b-tag--custom { background: #eef2ff; color: #5259c9; }
+.b-tag--exp { background: #f2edff; color: #6e52db; }
+
+.custom-bucket-form {
+  display: flex;
+  gap: 7px;
+}
+
+.custom-bucket-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #dce1f5;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--v7-ink);
+}
+
+.custom-bucket-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--v7-primary-deep);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.report-roadmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.report-roadmap-item {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #f6f8fd;
+  border: 1px solid #e4e8f6;
+}
+
+.report-roadmap-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.report-roadmap-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--v7-ink);
+  margin-bottom: 2px;
+}
+
+.report-roadmap-item p {
+  margin: 0;
+  font-size: 12px;
+  color: #5b6075;
+  line-height: 1.48;
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>16TypeMind 스타일 MBTI 성격 유형 테스트</title>
-  <meta name="description" content="나의 진짜 MBTI 유형은 무엇일까? 93·145·200문항 단일·묘사·상황 3단계 정밀 측정과 11개 섹션 맞춤 성격 보고서를 바로 확인해보세요." />
+  <title>MINDLEVEL · MBTI 자아 탐색 · 맞춤 버킷리스트 · 셀프 레벨링</title>
+  <meta name="description" content="나를 아는 순간, 인생의 레벨이 올라간다. 정밀 3단계 MBTI 측정, 11개 섹션 심층 리포트, 유형별 맞춤 버킷리스트와 Self-Leveling 성장 시스템을 지금 경험해보세요." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,9 +28,14 @@
 
     <header class="hero">
       <div class="hero__inner">
-        <p class="hero__eyebrow">540만 명이 참여한 MBTI 성격 테스트</p>
+        <div class="brand-pill">
+          <img src="mindlevel-logo.jpg" alt="MINDLEVEL 로고" class="brand-pill__logo" />
+          <span class="brand-pill__name">MINDLEVEL</span>
+          <span class="brand-pill__tag">자아 탐색 · 버킷리스트 · 셀프 레벨링</span>
+        </div>
+        <p class="hero__eyebrow">나를 아는 순간, 인생의 레벨이 올라간다</p>
         <h1 class="hero__title">
-          나의 진짜 <span class="hero__accent">MBTI</span> 유형은<br />무엇일까?
+          나의 진짜 <span class="hero__accent">MBTI</span> 유형과<br />성장 퀘스트는?
         </h1>
         <p class="hero__subtitle" id="hero-subtitle">단 7분, 지금 바로 확인해보세요</p>
 
@@ -288,13 +293,58 @@
                 <li>
                   <span class="feature-list__num">06</span>
                   <div>
-                    <strong>보고서 즉시 열람 · 링크 저장</strong>
-                    <p>결제나 회원가입 없이 완료 즉시 전체 보고서 확인 및 고유 URL 공유</p>
+                    <strong>맞춤 버킷리스트 · 셀프 레벨링 (NEW)</strong>
+                    <p>내 유형 강점 몰입 &amp; 밸런스 확장 버킷리스트 8선과 실시간 4대 스탯·레벨업 대시보드</p>
                   </div>
                 </li>
               </ol>
-              <p class="feature-col__note">※ 모든 분석 결과는 테스트 완료 즉시 무료로 잠금 없이 열람할 수 있습니다.</p>
+              <p class="feature-col__note">※ 모든 분석 결과와 맞춤 버킷리스트·셀프 레벨링 기능은 무료로 즉시 이용할 수 있습니다.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 6: MINDLEVEL Ecosystem & Upcoming Expansion Roadmap -->
+      <section class="roadmap-section">
+        <div class="roadmap-section__inner">
+          <p class="preview-section__eyebrow">MINDLEVEL · VISION &amp; ROADMAP</p>
+          <h2 class="preview-section__heading">진단에서 끝나지 않는 종합 자아 성장 플랫폼</h2>
+          <p class="roadmap-section__lead">
+            MINDLEVEL은 정밀 MBTI 측정(현재 이용 가능)을 시작으로, 맞춤 버킷리스트 실행과 RPG형 Self-Leveling, 소셜 길드·체험 커머스까지 단계적으로 확장됩니다.
+          </p>
+
+          <div class="pillar-strip">
+            <div class="pillar-item is-live">
+              <span class="pillar-item__badge">LIVE</span>
+              <strong>01. 정밀 자아 진단</strong>
+              <p>93·145·200문항 3단계 교차 측정 &amp; 11개 섹션 심층 리포트</p>
+            </div>
+            <div class="pillar-item is-live">
+              <span class="pillar-item__badge">LIVE</span>
+              <strong>02. 맞춤 버킷리스트</strong>
+              <p>강점 몰입(Flow) &amp; 밸런스 확장(Stretch) 버킷리스트 큐레이션</p>
+            </div>
+            <div class="pillar-item is-live">
+              <span class="pillar-item__badge">BETA</span>
+              <strong>03. Self-Leveling</strong>
+              <p>4대 자아 스탯(통찰·실행·관계·회복) 실시간 경험치 &amp; 레벨업</p>
+            </div>
+          </div>
+
+          <h3 class="roadmap-subhead">향후 확장 예정 기능 (Coming Soon)</h3>
+          <div class="roadmap-grid" id="landing-roadmap-grid"></div>
+
+          <div class="waitlist-box">
+            <div class="waitlist-box__copy">
+              <span class="pill-badge">Early Access</span>
+              <h3>MINDLEVEL 정식 앱 출시 알림 신청</h3>
+              <p>AI 15분 퀘스트 코칭과 MBTI 소셜 길드 오픈 시 가장 먼저 무료 Pro 이용권을 보내드려요.</p>
+            </div>
+            <form class="waitlist-form" id="landing-waitlist-form">
+              <input type="email" id="landing-waitlist-email" class="waitlist-input" placeholder="이메일 주소를 입력하세요" required />
+              <button type="submit" class="waitlist-btn">알림 신청</button>
+            </form>
+            <p class="waitlist-status" id="landing-waitlist-status" hidden></p>
           </div>
         </div>
       </section>
@@ -652,6 +702,63 @@
         </div>
       </section>
 
+      <!-- Section 12: MINDLEVEL 맞춤 버킷리스트 & Self-Leveling (Interactive LIVE) -->
+      <section class="v7-section">
+        <div class="v7-section__head-row">
+          <h2 class="v7-section__title v7-section__title--purple">맞춤 버킷리스트 &amp; Self-Leveling</h2>
+          <span class="live-chip">INTERACTIVE</span>
+        </div>
+
+        <!-- RPG Level & 4 Stats Card -->
+        <div class="level-card">
+          <div class="level-card__top">
+            <div class="level-badge-wrap">
+              <span class="level-badge-icon" id="ml-level-icon">🧭</span>
+              <div>
+                <span class="level-card__kicker">MY MINDLEVEL</span>
+                <strong class="level-card__title" id="ml-level-title">Lv.1 자아 탐험가</strong>
+              </div>
+            </div>
+            <div class="level-exp-meta">
+              <strong id="ml-exp-text">0 EXP</strong>
+              <span id="ml-next-exp">다음 레벨까지 60 EXP</span>
+            </div>
+          </div>
+          <div class="level-exp-track">
+            <div class="level-exp-fill" id="ml-exp-fill" style="width: 0%;"></div>
+          </div>
+          <div class="stat-bars" id="ml-stat-bars"></div>
+        </div>
+
+        <!-- 2-Track Bucket List -->
+        <div class="bucket-track-tabs" role="tablist" aria-label="버킷리스트 트랙">
+          <button type="button" class="bucket-tab is-active" data-track="all" role="tab" aria-selected="true">전체 (8)</button>
+          <button type="button" class="bucket-tab" data-track="flow" role="tab" aria-selected="false">🔥 강점 몰입</button>
+          <button type="button" class="bucket-tab" data-track="stretch" role="tab" aria-selected="false">🌱 밸런스 확장</button>
+        </div>
+
+        <div class="bucket-list" id="ml-bucket-list"></div>
+
+        <!-- Add Custom Bucket Item -->
+        <form class="custom-bucket-form" id="custom-bucket-form">
+          <input type="text" id="custom-bucket-input" class="custom-bucket-input" placeholder="나만의 버킷리스트를 직접 추가해보세요 (+35 EXP)" maxlength="60" />
+          <button type="submit" class="custom-bucket-btn">+ 추가</button>
+        </form>
+      </section>
+
+      <!-- Section 13: MINDLEVEL 향후 확장 예정 기능 -->
+      <section class="v7-section">
+        <div class="v7-section__head-row">
+          <h2 class="v7-section__title v7-section__title--green">MINDLEVEL 향후 확장 로드맵</h2>
+          <span class="soon-chip">COMING SOON</span>
+        </div>
+        <div class="report-roadmap-list" id="report-roadmap-list"></div>
+        <form class="waitlist-form waitlist-form--compact" id="report-waitlist-form">
+          <input type="email" id="report-waitlist-email" class="waitlist-input" placeholder="이메일로 정식 앱 출시 알림 받기" required />
+          <button type="submit" class="waitlist-btn">사전 신청</button>
+        </form>
+      </section>
+
       <!-- Report Bottom Action & Footer -->
       <div class="report-bottom-cta">
         <button type="button" id="btn-retake-bottom" class="cta-btn">다른 버전으로 다시 검사하기</button>
@@ -664,7 +771,7 @@
           S: 현실적인 세부 사항과 사실적 경험에 주목합니다. ·
           N: 가능성과 미래 트렌드, 창의적 아이디어에 집중합니다.
         </p>
-        <strong>MBTI Personality Lab</strong>
+        <strong>MINDLEVEL · 나를 아는 순간, 인생의 레벨이 올라간다</strong>
       </footer>
     </div>
   </div>
@@ -698,6 +805,7 @@
 
   <script src="questions.js"></script>
   <script src="types.js"></script>
+  <script src="bucketlists.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
