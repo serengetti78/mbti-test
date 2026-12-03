@@ -39,8 +39,22 @@
         </h1>
         <p class="hero__subtitle" id="hero-subtitle">단 7분, 지금 바로 확인해보세요</p>
 
-        <!-- Exact 3 Version Selector Cards: 93 / 145 / 200 -->
-        <div class="version-group" role="group" aria-label="문항 수 선택">
+        <!-- 4 Version Selector Cards: 36 (Basic) / 93 / 145 / 200 with Estimated Time -->
+        <div class="version-group version-group--four" role="group" aria-label="문항 수 선택">
+          <button type="button" class="version-card" data-version="36" aria-pressed="false">
+            <span class="version-card__check" aria-hidden="true">✓</span>
+            <span class="version-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="15" fill="#eef1ff" stroke="#7c8bf4" stroke-width="2.4"/>
+                <path d="M24 16V24L29.5 27" stroke="#7c8bf4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <strong class="version-card__count">36문항</strong>
+            <span class="version-card__label">베이직</span>
+            <span class="version-card__time">⏱ 약 3분</span>
+            <span class="version-card__heat">최근 30일 열기<br />418,920</span>
+          </button>
+
           <button type="button" class="version-card" data-version="93" aria-pressed="false">
             <span class="version-card__check" aria-hidden="true">✓</span>
             <span class="version-card__icon" aria-hidden="true">
@@ -54,6 +68,7 @@
             </span>
             <strong class="version-card__count">93문항</strong>
             <span class="version-card__label">스탠다드</span>
+            <span class="version-card__time">⏱ 약 7분</span>
             <span class="version-card__heat">최근 30일 열기<br />543,627</span>
           </button>
 
@@ -70,6 +85,7 @@
             </span>
             <strong class="version-card__count">145문항</strong>
             <span class="version-card__label">프로</span>
+            <span class="version-card__time">⏱ 약 11분</span>
             <span class="version-card__heat">최근 30일 열기<br />731,492</span>
           </button>
 
@@ -87,6 +103,7 @@
             </span>
             <strong class="version-card__count">200문항</strong>
             <span class="version-card__label">풀 버전</span>
+            <span class="version-card__time">⏱ 약 15분</span>
             <span class="version-card__heat">최근 30일 열기<br />892,367</span>
           </button>
         </div>
@@ -786,6 +803,24 @@
         </form>
       </section>
 
+      <!-- Section 12-B: 원하는 목표 MBTI 선택 & Self-Leveling 변화 플랜 -->
+      <section class="v7-section">
+        <div class="v7-section__head-row">
+          <h2 class="v7-section__title v7-section__title--orange">원하는 MBTI로 성장하기 · 변화 플랜</h2>
+          <span class="target-chip">TARGET PLAN</span>
+        </div>
+
+        <div class="target-plan-box">
+          <p class="target-plan-box__lead">
+            닮고 싶거나 성장하고 싶은 <strong>목표 MBTI 유형</strong>을 선택하세요. 현재 유형과의 차이를 분석해 <strong>행동 변화 예시</strong>와 <strong>지식 · 마인드셋 · 피지컬 · 외부환경 준비</strong> 세부 실천 과제 및 전용 버킷리스트를 제안합니다.
+          </p>
+
+          <div class="target-mbti-grid" id="target-mbti-grid" role="group" aria-label="목표 MBTI 유형 선택"></div>
+
+          <div class="target-plan-output" id="target-plan-output"></div>
+        </div>
+      </section>
+
       <!-- Section 13: Brain Leveling · 기억력 증대 프로그램 (멘사브레인스쿨 & 파이 100자리) -->
       <section class="v7-section">
         <div class="v7-section__head-row">
@@ -886,6 +921,7 @@
   <script src="questions.js"></script>
   <script src="types.js"></script>
   <script src="bucketlists.js"></script>
+  <script src="transformation.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

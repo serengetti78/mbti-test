@@ -26,7 +26,8 @@
     startedAt: null,
     isAdvancing: false,
     lastResult: null,
-    activeBucketTrack: 'all'
+    activeBucketTrack: 'all',
+    selectedTargetCode: null
   };
 
   const views = {
@@ -134,6 +135,8 @@
     mlBucketList: document.getElementById('ml-bucket-list'),
     customBucketForm: document.getElementById('custom-bucket-form'),
     customBucketInput: document.getElementById('custom-bucket-input'),
+    targetMbtiGrid: document.getElementById('target-mbti-grid'),
+    targetPlanOutput: document.getElementById('target-plan-output'),
     brainPiDays: document.getElementById('brain-pi-days'),
     reportRoadmapList: document.getElementById('report-roadmap-list'),
     reportWaitlistForm: document.getElementById('report-waitlist-form'),
@@ -800,6 +803,11 @@
       tab.setAttribute('aria-selected', String(active));
     });
     renderSelfLeveling(info.code);
+
+    // Section 12-B: Target MBTI Transformation Planner (default to first bestMatch or ENTJ)
+    const defaultTarget = (info.bestMatch && info.bestMatch[0]) || (info.code === 'ENTJ' ? 'INFJ' : 'ENTJ');
+    state.selectedTargetCode = defaultTarget;
+    renderTargetMbtiSection(info.code, state.selectedTargetCode);
   }
 
   /* ========================================================================
@@ -1097,6 +1105,166 @@
     });
     renderSelfLeveling(code);
     showToast('나만의 버킷리스트가 추가되었습니다!');
+  }
+
+  /* ========================================================================
+     TARGET MBTI TRANSFORMATION PLANNER (지식 · 마인드셋 · 피지컬 · 외부환경)
+  ======================================================================== */
+  function getAxisShifts(currentCode, targetCode) {
+    const plans = window.MBTI_SHIFT_PLANS || {};
+    if (currentCode === targetCode) {
+      return [plans.SAME_TYPE];
+    }
+    const keys = [];
+    if (currentCode[0] !== targetCode[0]) keys.push(`${currentCode[0]}_TO_${targetCode[0]}`);
+    if (currentCode[1] !== targetCode[1]) keys.push(`${currentCode[1]}_TO_${targetCode[1]}`);
+    if (currentCode[2] !== targetCode[2]) keys.push(`${currentCode[2]}_TO_${targetCode[2]}`);
+    if (currentCode[3] !== targetCode[3]) keys.push(`${currentCode[3]}_TO_${targetCode[3]}`);
+    return keys.map((k) => plans[k]).filter(Boolean);
+  }
+
+  function renderTargetMbtiSection(currentCode, targetCode) {
+    if (!els.targetMbtiGrid || !els.targetPlanOutput) return;
+
+    // 1. 16-Type Selector Buttons
+    els.targetMbtiGrid.innerHTML = '';
+    window.MBTI_ORDER.forEach((code) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected = code === targetCode;
+      const isCurrent = code === currentCode;
+      btn.className = `target-type-btn ${isCurrent ? 'is-current' : ''} ${isSelected ? 'is-selected' : ''}`;
+      btn.textContent = isCurrent ? `${code}(나)` : code;
+      btn.addEventListener('click', () => {
+        state.selectedTargetCode = code;
+        renderTargetMbtiSection(currentCode, code);
+      });
+      els.targetMbtiGrid.appendChild(btn);
+    });
+
+    // 2. Compute Shifts & 4-Pillar Action Plan
+    const shifts = getAxisShifts(currentCode, targetCode);
+    const targetInfo = window.MBTI_TYPES[targetCode];
+    const currentInfo = window.MBTI_TYPES[currentCode];
+    const { entry } = getTypeBucketState(currentCode);
+    const existingIds = new Set((entry.customItems || []).map((x) => x.id));
+
+    const knowledge = [];
+    const mindset = [];
+    const physical = [];
+    const environment = [];
+    const targetBuckets = [];
+
+    shifts.forEach((sh) => {
+      knowledge.push(...sh.knowledge);
+      mindset.push(...sh.mindset);
+      physical.push(...sh.physical);
+      environment.push(...sh.environment);
+      sh.buckets.forEach((b) => targetBuckets.push(b));
+    });
+
+    // Add 1 signature bucket from the target type if different
+    const targetBucketData = window.MINDLEVEL_BUCKETS && window.MINDLEVEL_BUCKETS[targetCode];
+    if (targetCode !== currentCode && targetBucketData && targetBucketData.flow[0]) {
+      const sig = targetBucketData.flow[0];
+      targetBuckets.push({
+        id: `tr_sig_${targetCode}_${sig.id}`,
+        title: `[${targetCode} 시그니처] ${sig.title}`,
+        stat: sig.stat,
+        exp: sig.exp,
+        boost: sig.boost
+      });
+    }
+
+    const statLabelMap = { insight: '통찰력', action: '실행력', connection: '관계력', resilience: '회복력' };
+    const routeText =
+      currentCode === targetCode
+        ? `현재 ${currentCode}(${currentInfo.shortName}) 강점 심화 마스터`
+        : `현재 ${currentCode}(${currentInfo.shortName}) → 목표 ${targetCode}(${targetInfo.shortName})`;
+    const routeDesc =
+      currentCode === targetCode
+        ? `${currentCode} 본연의 강점을 최고 수준으로 끌어올리고 약점을 시스템으로 보완하는 심화 플랜입니다.`
+        : `${shifts.length}개 심리 축을 단계적으로 확장해 ${targetCode}의 강점(${targetInfo.tagline})을 내 것으로 만드는 맞춤 플랜입니다.`;
+
+    els.targetPlanOutput.innerHTML = `
+      <div class="target-summary-bar">
+        <div class="target-summary-bar__route">
+          <strong>${routeText}</strong>
+          <div class="shift-badges">
+            ${shifts.map((sh) => `<span class="shift-badge">${sh.badge}</span>`).join('')}
+          </div>
+        </div>
+        <p>${routeDesc}</p>
+      </div>
+
+      <div class="ba-list">
+        ${shifts
+          .map(
+            (sh) => `
+          <div class="ba-card">
+            <div class="ba-card__head">✦ ${sh.badge} · ${sh.title}</div>
+            <div class="ba-row"><span class="ba-tag ba-tag--before">Before</span><span>${sh.example.before}</span></div>
+            <div class="ba-row"><span class="ba-tag ba-tag--after">After</span><span>${sh.example.after}</span></div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="pillar4-grid">
+        <div class="pillar4-card">
+          <h4>📚 지식 (Knowledge)</h4>
+          <ul>${knowledge.slice(0, 4).map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="pillar4-card">
+          <h4>🧠 마인드셋 (Mindset)</h4>
+          <ul>${mindset.slice(0, 4).map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="pillar4-card">
+          <h4>💪 피지컬 (Physical)</h4>
+          <ul>${physical.slice(0, 4).map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="pillar4-card">
+          <h4>🏡 외부환경 준비 (Environment)</h4>
+          <ul>${environment.slice(0, 4).map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <div class="target-bucket-wrap">
+        <h4>🎯 ${targetCode} 성장 전용 버킷리스트</h4>
+        <div class="target-bucket-list" id="target-bucket-list"></div>
+      </div>
+    `;
+
+    const listEl = document.getElementById('target-bucket-list');
+    targetBuckets.slice(0, 4).forEach((b) => {
+      const added = existingIds.has(b.id);
+      const row = document.createElement('div');
+      row.className = 'target-bucket-row';
+      row.innerHTML = `
+        <div class="target-bucket-row__info">
+          <strong>${b.title}</strong>
+          <span>+${b.exp} EXP · ${statLabelMap[b.stat] || '통찰력'} +${b.boost}</span>
+        </div>
+      `;
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = `target-add-btn ${added ? 'is-added' : ''}`;
+      addBtn.textContent = added ? '✓ 추가됨' : '+ 내 버킷 추가';
+      addBtn.disabled = added;
+      addBtn.addEventListener('click', () => {
+        const { store, entry: curEntry } = getTypeBucketState(currentCode);
+        if (!curEntry.customItems.some((x) => x.id === b.id)) {
+          curEntry.customItems.push({ ...b });
+          saveBucketStore(store);
+          renderSelfLeveling(currentCode);
+          renderTargetMbtiSection(currentCode, targetCode);
+          showToast(`🎯 [${targetCode}] 목표 버킷리스트가 내 목록에 추가되었습니다!`);
+        }
+      });
+      row.appendChild(addBtn);
+      listEl.appendChild(row);
+    });
   }
 
   function handleWaitlistSubmit(e, inputEl, statusEl) {
